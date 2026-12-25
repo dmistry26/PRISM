@@ -38,6 +38,7 @@ main > section:last-child { margin-bottom: 0; }
 .button:hover { background: var(--soft); }
 .button.primary { background: var(--ink); color: #fff; }
 .button.primary:hover { background: #33333f; }
+.soon { text-align: center; }
 .news time { display: block; font-weight: 600; }
 .news p { margin: 0; }
 
