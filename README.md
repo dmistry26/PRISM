@@ -89,7 +89,22 @@ python scripts/eval_tiny_imagenet.py --checkpoint PRISM=checkpoints/prism/ema --
 
 ## Results
 
-SynthScars has no clean reference for an artifact region, so the tables report the **deviation from the original**: masked MSE between the repaired region and the original pixels. It shows how strongly a model changes the region, not whether the artifact is gone.
+### Tiny-ImageNet
+
+The paper reports **17% lower masked MSE** than the untuned backbone on Tiny-ImageNet (0.144 to 0.120, 200 images, one training run per model).
+
+| Model | Masked MSE |
+|---|---|
+| Untuned SD Inpainting | 0.144 |
+| Two-mask variant | 0.126 |
+| PRISM without LPIPS | 0.120 |
+| **PRISM** | **0.120** |
+
+The script and logs that produced this table have not been located, so it has not been reproduced from this repository. `scripts/eval_tiny_imagenet.py` measures the same metric.
+
+### SynthScars
+
+SynthScars has no clean reference for an artifact region, so these tables report the **deviation from the original**: masked MSE between the repaired region and the original pixels. It shows how strongly a model changes the region, not whether the artifact is gone.
 
 **Model comparison** (200 test images, one training run per model)
 
@@ -111,7 +126,7 @@ SynthScars has no clean reference for an artifact region, so the tables report t
 | Medium (5% to 15%) | 266 | 0.122 ± 0.073 |
 | Large (over 15%) | 157 | 0.144 ± 0.081 |
 
-These numbers come from the original experiment scripts. This repository is a cleaned-up version of that code and reads files in sorted order, so a new run draws a different 200-image subset and training split.
+The SynthScars numbers come from the original experiment scripts. This repository is a cleaned-up version of that code and reads files in sorted order, so a new run draws a different 200-image subset and training split.
 
 ## Repository layout
 
