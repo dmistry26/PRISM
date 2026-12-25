@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRISM: Repairing artifacts in AI-generated images</title>
+<meta name="description" content="PRISM adapts Stable Diffusion Inpainting to repair artifacts in AI-generated images by learning only from the parts that are already correct.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 4 29 27H3z' fill='%236b95ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Sora:wght@600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="banner">
+  <div class="banner-inner">
+    <div>
+      <h1>PRISM</h1>
+      <p class="tagline">Perceptual Reconstruction and Inpainting via <span class="nowrap">Self-supervised</span> Masking</p>
+      <p class="authors">Yuvan Siddharth Katamaneni*, Deepac Ganesan*, Devshree Mistry*, Tim Chou
+        <small>* Equal contribution</small></p>
+    </div>
+<svg class="prism" viewBox="0 0 640 280" role="img" aria-label="A glass prism splitting a beam of white light into a rainbow">
+<defs>
+<linearGradient id="pz-spec" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="258"><stop offset="0" stop-color="#FF3B3B"/><stop offset="0.17" stop-color="#FF8A1F"/><stop offset="0.33" stop-color="#FFE14A"/><stop offset="0.5" stop-color="#4BD865"/><stop offset="0.66" stop-color="#2FC4E8"/><stop offset="0.83" stop-color="#3F6BFF"/><stop offset="1" stop-color="#9B4DFF"/></linearGradient>
+<linearGradient id="pz-fade" gradientUnits="userSpaceOnUse" x1="334" y1="0" x2="640" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="pz-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="280"><rect x="320" y="0" width="320" height="280" fill="url(#pz-fade)"/></mask>
+<linearGradient id="pz-front" gradientUnits="userSpaceOnUse" x1="200" y1="30" x2="380" y2="270"><stop offset="0" stop-color="#DCEBFF" stop-opacity="0.30"/><stop offset="0.5" stop-color="#9EC2E8" stop-opacity="0.10"/><stop offset="1" stop-color="#6F93BC" stop-opacity="0.30"/></linearGradient>
+<linearGradient id="pz-side" gradientUnits="userSpaceOnUse" x1="300" y1="20" x2="410" y2="260"><stop offset="0" stop-color="#B9D3F2" stop-opacity="0.22"/><stop offset="1" stop-color="#4E6E94" stop-opacity="0.10"/></linearGradient>
+<linearGradient id="pz-edge" gradientUnits="userSpaceOnUse" x1="282" y1="26" x2="282" y2="266"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.35"/></linearGradient>
+<radialGradient id="pz-glow"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.9"/><stop offset="0.4" stop-color="#FFFFFF" stop-opacity="0.35"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+<linearGradient id="pz-in" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="225" y2="0"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="0.45" stop-color="#FFFFFF" stop-opacity="1"/></linearGradient>
+<filter id="pz-soft" filterUnits="userSpaceOnUse" x="-40" y="-40" width="720" height="360"><feGaussianBlur stdDeviation="2.5"/></filter>
+<filter id="pz-bloom" filterUnits="userSpaceOnUse" x="-40" y="-40" width="720" height="360"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<g class="beam">
+<line x1="0" y1="188" x2="225" y2="158" stroke="url(#pz-in)" stroke-opacity="0.28" stroke-width="16" stroke-linecap="round" filter="url(#pz-bloom)"/>
+<line x1="0" y1="188" x2="225" y2="158" stroke="url(#pz-in)" stroke-width="4" stroke-linecap="round"/>
+<polygon points="225,156 334,141 334,151 225,160" fill="url(#pz-spec)" fill-opacity="0.35" filter="url(#pz-soft)"/>
+<line x1="225" y1="158" x2="334" y2="146" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="2"/>
+</g>
+<g class="rays" mask="url(#pz-mask)">
+<polygon points="334,140 640,30 640,268 334,152" fill="url(#pz-spec)" opacity="0.55" filter="url(#pz-bloom)"/>
+<polygon points="334,142 640,38 640,260 334,150" fill="url(#pz-spec)" filter="url(#pz-soft)"/>
+</g>
+<g class="glass">
+<polygon points="282,26 310,12 414,252 386,266" fill="url(#pz-side)" stroke="#DCEBFF" stroke-opacity="0.35" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="178" y1="266" x2="206" y2="252" stroke="#DCEBFF" stroke-opacity="0.3" stroke-width="1.5"/>
+<line x1="206" y1="252" x2="310" y2="12" stroke="#DCEBFF" stroke-opacity="0.18" stroke-width="1.5"/>
+<polygon points="282,26 178,266 386,266" fill="url(#pz-front)" stroke="url(#pz-edge)" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="279,46 214,236 222,236 271,80" fill="#FFFFFF" fill-opacity="0.22" filter="url(#pz-soft)"/>
+<line x1="282" y1="26" x2="178" y2="266" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="2" filter="url(#pz-soft)"/>
+<line x1="190" y1="263" x2="376" y2="263" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="2"/>
+<circle cx="282" cy="28" r="6" fill="url(#pz-glow)"/>
+<circle cx="225" cy="158" r="16" fill="url(#pz-glow)"/>
+<circle cx="334" cy="146" r="12" fill="url(#pz-glow)" opacity="0.8"/>
+</g>
+</svg>
+  </div>
+</header>
+<div class="band"></div>
+
+<div class="page">
+  <aside>
+    <section>
+      <h2>About PRISM</h2>
+      <p>AI image generators still make visible mistakes: distorted faces, malformed hands, objects that could not exist. There is no correct version of these regions to learn from.</p>
+      <p>PRISM adapts Stable Diffusion Inpainting to repair them by training only on the parts of each image that are already right.</p>
+      <a class="button primary" href="https://github.com/dmistry26/PRISM">Code</a>
+      <a class="button" href="https://huggingface.co/datasets/khr0516/SynthScars">SynthScars dataset</a>
+    </section>
+    <section class="news">
+      <h2>News</h2>
+      <time datetime="2026-11-07">November 7, 2026</time>
+      <p>PRISM is accepted at the WVAQ workshop at IEEE/CVF WACV 2027.</p>
+    </section>
+    <section>
+      <h2>Citation</h2>
+      <pre id="bibtex" tabindex="0">@inproceedings{katamaneni2027prism,
+  title     = {{PRISM}: Perceptual Reconstruction and Inpainting via Self-supervised Masking},
+  author    = {Katamaneni, Yuvan Siddharth and Ganesan, Deepac and Mistry, Devshree and Chou, Tim},
+  booktitle = {IEEE/CVF Winter Conference on Applications of Computer Vision (WACV) Workshops},
+  year      = {2027}
+}</pre>
+      <button class="copy" type="button">Copy BibTeX</button>
+    </section>
+  </aside>
+
+  <main>
+    <section>
+      <h2>See a repair</h2>
+      <div class="tabs" id="compare-tabs">
+        <button type="button" aria-pressed="true" data-src="images/original.jpg">Original</button>
+        <button type="button" aria-pressed="false" data-src="images/mask.jpg">Artifact mask</button>
+        <button type="button" aria-pressed="false" data-src="images/untuned.jpg">Untuned model</button>
+      </div>
+      <div class="compare">
+        <img src="images/finetuned.jpg" alt="After repair: the object is gone from the dog's mouth and the duck's body is filled in.">
+        <img class="before" src="images/original.jpg" alt="Original: a white dog behind a duck in a bowl.">
+        <span class="label left">Original</span>
+        <span class="label right">Fine-tuned</span>
+        <div class="handle"></div>
+        <input type="range" min="0" max="100" value="72" aria-label="Slide to compare the images">
+      </div>
+      <p class="note">Drag to compare. This is a SynthScars test image, and the repair comes from PRISM's earlier two-mask variant.</p>
+    </section>
+
+    <section>
+      <h2>How it works</h2>
+      <div class="steps">
+        <div>
+          <h3>Train on the clean parts</h3>
+          <p>Each step hides a region with no annotated artifact and asks the model to fill it back in. Only that region counts toward the loss.</p>
+        </div>
+        <div>
+          <h3>Repair the broken parts</h3>
+          <p>The artifact mask replaces the training mask. The model fills it from context, and every pixel outside the mask stays the same.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Results on SynthScars</h2>
+      <div class="tabs" id="result-tabs">
+        <button type="button" aria-pressed="true" data-panel="models">Models</button>
+        <button type="button" aria-pressed="false" data-panel="types">Artifact type</button>
+        <button type="button" aria-pressed="false" data-panel="sizes">Artifact size</button>
+      </div>
+
+      <div class="panel" id="models">
+        <div class="table-wrap"><table>
+          <thead><tr><th>Model</th><th colspan="2">Deviation from original</th></tr></thead>
+          <tbody>
+            <tr><td>Untuned SD Inpainting</td><td>0.128</td><td class="bar-cell"><div class="bar" style="width:85%"></div></td></tr>
+            <tr><td>Artifact-agnostic control</td><td>0.120</td><td class="bar-cell"><div class="bar" style="width:80%"></div></td></tr>
+            <tr><td>PRISM without LPIPS</td><td>0.113</td><td class="bar-cell"><div class="bar" style="width:75%"></div></td></tr>
+            <tr class="ours"><td>PRISM</td><td>0.113</td><td class="bar-cell"><div class="bar" style="width:75%"></div></td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">PRISM changes artifact regions 12% less than the untuned model and 6% less than a control trained without the artifact annotations. 200 test images, one training run per model.</p>
+      </div>
+
+      <div class="panel" id="types" hidden>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Type</th><th>Images</th><th colspan="2">Deviation from original</th></tr></thead>
+          <tbody>
+            <tr><td>Anatomical</td><td>918</td><td>0.108 ± 0.068</td><td class="bar-cell"><div class="bar" style="width:72%"></div></td></tr>
+            <tr><td>Structural</td><td>31</td><td>0.131 ± 0.071</td><td class="bar-cell"><div class="bar" style="width:87%"></div></td></tr>
+            <tr><td>Semantic (text, symbols)</td><td>51</td><td>0.149 ± 0.073</td><td class="bar-cell"><div class="bar" style="width:99%"></div></td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">PRISM on all 1,000 test images (mean ± standard deviation). Types come from keyword matching, so they are approximate.</p>
+      </div>
+
+      <div class="panel" id="sizes" hidden>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Share of image</th><th>Images</th><th colspan="2">Deviation from original</th></tr></thead>
+          <tbody>
+            <tr><td>Small (under 5%)</td><td>577</td><td>0.097 ± 0.059</td><td class="bar-cell"><div class="bar" style="width:65%"></div></td></tr>
+            <tr><td>Medium (5% to 15%)</td><td>266</td><td>0.122 ± 0.073</td><td class="bar-cell"><div class="bar" style="width:81%"></div></td></tr>
+            <tr><td>Large (over 15%)</td><td>157</td><td>0.144 ± 0.081</td><td class="bar-cell"><div class="bar" style="width:96%"></div></td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">PRISM on all 1,000 test images (mean ± standard deviation). Larger regions give the model more freedom, so they change more.</p>
+      </div>
+
+      <p class="note">Deviation is the pixel error between the repaired region and the original one. It shows how strongly a model edits, not whether the artifact is gone.</p>
+    </section>
+  </main>
+</div>
+
+<script>
+const press = (group, chosen) =>
+  group.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === chosen));
+
+const compare = document.querySelector('.compare');
+compare.querySelector('input').addEventListener('input', e =>
+  compare.style.setProperty('--cut', e.target.value + '%'));
+
+const compareTabs = document.getElementById('compare-tabs');
+compareTabs.addEventListener('click', e => {
+  const button = e.target.closest('button');
+  if (!button) return;
+  press(compareTabs, button);
+  const before = compare.querySelector('.before');
+  before.src = button.dataset.src;
+  before.alt = button.textContent + ': a white dog behind a duck in a bowl.';
+  compare.querySelector('.label.left').textContent = button.textContent;
+});
+
+const resultTabs = document.getElementById('result-tabs');
+resultTabs.addEventListener('click', e => {
+  const button = e.target.closest('button');
+  if (!button) return;
+  press(resultTabs, button);
+  document.querySelectorAll('.panel').forEach(p => { p.hidden = p.id !== button.dataset.panel; });
+});
+
+document.querySelector('.copy').addEventListener('click', async e => {
+  const button = e.target;
+  try {
+    await navigator.clipboard.writeText(document.getElementById('bibtex').textContent);
+    button.textContent = 'Copied';
+  } catch {
+    getSelection().selectAllChildren(document.getElementById('bibtex'));
+    button.textContent = 'Press Ctrl or Cmd + C';
+  }
+  setTimeout(() => { button.textContent = 'Copy BibTeX'; }, 2000);
+});
+</script>
+</body>
+</html>
