@@ -4,7 +4,7 @@
 
 Yuvan Siddharth Katamaneni\*, Deepac Ganesan\*, Devshree Mistry\*, Tim Chou (\* equal contribution)
 
-WVAQ Workshop at WACV 2027
+WVAQ Workshop at IEEE/CVF WACV 2027
 
 PRISM adapts Stable Diffusion Inpainting to repair artifacts in AI-generated images, such as distorted faces, malformed hands and objects that could not exist. These artifacts have no clean version to learn from, so PRISM learns only from the parts of each image that are already correct.
 
