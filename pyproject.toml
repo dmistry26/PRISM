@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prism-inpainting"
+version = "1.0.0"
+description = "Self-supervised artifact repair for AI-generated images"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+dependencies = [
+    "accelerate>=0.30",
+    "diffusers>=0.30",
+    "lpips>=0.1.4",
+    "numpy",
+    "opencv-python-headless",
+    "pillow>=10.1",
+    "pyyaml",
+    "torch>=2.1",
+    "torchvision",
+    "tqdm",
+    "transformers>=4.40",
+]
+
+[project.optional-dependencies]
+eval = ["datasets", "dreamsim"]
+lama = ["simple-lama-inpainting"]
+wandb = ["wandb"]
+dev = ["pytest", "ruff"]
+
+[tool.setuptools]
+packages = ["prism"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]

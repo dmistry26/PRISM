@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: If you use this code, please cite the paper below.
+title: "PRISM: Perceptual Reconstruction and Inpainting via Self-supervised Masking"
+type: software
+license: MIT
+authors: &authors
+  - {family-names: Katamaneni, given-names: Yuvan Siddharth}
+  - {family-names: Ganesan, given-names: Deepac}
+  - {family-names: Mistry, given-names: Devshree}
+  - {family-names: Chou, given-names: Tim}
+preferred-citation:
+  type: conference-paper
+  title: "PRISM: Perceptual Reconstruction and Inpainting via Self-supervised Masking"
+  authors: *authors
+  collection-title: "IEEE/CVF Winter Conference on Applications of Computer Vision (WACV) Workshops"
+  year: 2027

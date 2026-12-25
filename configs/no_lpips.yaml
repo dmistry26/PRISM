@@ -1,0 +1,4 @@
+# Ablation: PRISM without the perceptual loss.
+name: no_lpips
+mask_probs: {ellipse: 0.7, patch: 0.3}
+lambda_lpips: 0.0

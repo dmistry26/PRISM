@@ -1,0 +1,4 @@
+# Mask-morphology ablation: two-mask context with 70% polygon masks.
+name: morphology_polygon
+mask_probs: {polygon: 0.7, patch: 0.3}
+hide_artifact_in_context: true

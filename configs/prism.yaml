@@ -1,0 +1,4 @@
+# PRISM (final model): clean-region masks, 70% ellipses and 30% patches, with LPIPS.
+name: prism
+mask_probs: {ellipse: 0.7, patch: 0.3}
+lambda_lpips: 0.05

@@ -1,0 +1,5 @@
+# Control: same images and mask shapes, but artifact annotations are ignored,
+# so training masks may land on artifacts.
+name: artifact_agnostic
+mask_probs: {ellipse: 0.7, patch: 0.3}
+use_artifact_masks: false

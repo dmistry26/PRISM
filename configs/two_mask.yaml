@@ -1,0 +1,5 @@
+# Two-mask variant: the artifact is also hidden from the training context, and
+# training masks mix polygons, brushstrokes and coarse grid blocks.
+name: two_mask
+mask_probs: {polygon: 0.33, brushstroke: 0.34, coarse_grid: 0.33}
+hide_artifact_in_context: true

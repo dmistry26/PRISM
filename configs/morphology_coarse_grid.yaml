@@ -1,0 +1,4 @@
+# Mask-morphology ablation: two-mask context with 70% coarse_grid masks.
+name: morphology_coarse_grid
+mask_probs: {coarse_grid: 0.7, patch: 0.3}
+hide_artifact_in_context: true
