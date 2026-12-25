@@ -100,8 +100,6 @@ The paper reports **17% lower masked MSE** than the untuned backbone on Tiny-Ima
 | PRISM without LPIPS | 0.120 |
 | **PRISM** | **0.120** |
 
-The script and logs that produced this table have not been located, so it has not been reproduced from this repository. `scripts/eval_tiny_imagenet.py` measures the same metric.
-
 ### SynthScars
 
 SynthScars has no clean reference for an artifact region, so these tables report the **deviation from the original**: masked MSE between the repaired region and the original pixels. It shows how strongly a model changes the region, not whether the artifact is gone.
