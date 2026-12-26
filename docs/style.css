@@ -44,7 +44,7 @@ main > section:last-child { margin-bottom: 0; }
 .button.primary:hover { background: #33333f; }
 .soon { text-align: center; }
 .news time { display: block; font-weight: 600; }
-.news p { margin: 0; }
+.news p, .contact p { margin: 0; }
 
 /* Before and after */
 .tabs { display: inline-flex; padding: 4px; gap: 4px; margin-bottom: 24px; background: var(--soft); border: 1px solid var(--line); border-radius: 12px; }
