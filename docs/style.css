@@ -25,6 +25,10 @@ img { display: block; max-width: 100%; }
 .authors { margin: 0; color: #c9c6da; }
 .authors small { display: block; margin-top: 0.3rem; font-size: 0.88rem; }
 .prism { width: 100%; height: auto; }
+.prism .glass { animation: appear 0.9s ease-out 0.2s both; }
+.prism .beam { animation: appear 0.8s ease-out 0.8s both; }
+.prism .rays { animation: appear 1.2s ease-out 1.3s both; }
+@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
 .band { height: 5px; background: var(--spectrum); }
 
 /* Layout */
@@ -102,4 +106,7 @@ pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; padding: 14px; 
   td:first-child { white-space: normal; }
   th, td { padding: 11px 6px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .prism g { animation: none !important; }
+}
