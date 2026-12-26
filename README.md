@@ -2,6 +2,8 @@
 
 **Perceptual Reconstruction and Inpainting via Self-supervised Masking**
 
+[**Project website**](https://dmistry26.github.io/PRISM/)
+
 Yuvan Siddharth Katamaneni\*, Deepac Ganesan\*, Devshree Mistry\*, Tim Chou (\* equal contribution)
 
 WVAQ Workshop at IEEE/CVF WACV 2027
